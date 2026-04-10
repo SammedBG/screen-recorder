@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screen Recorder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1 class="title">Screen Recorder</h1>
+        <p class="subtitle">Professional desktop recording application</p>
+      </div>
+      <div class="timer-badge" id="timer" style="display: none;">
+        <span id="timer" class="timer-text">00:00:00</span>
+      </div>
+    </header>
+
+    <!-- Error Message -->
+    <div id="error-message" class="error-message" style="display: none;"></div>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- Source Selection Section -->
+      <section class="section">
+        <h2 class="section-title">Select Recording Source</h2>
+        <div id="source-grid" class="source-grid">
+          <!-- Sources will be populated here -->
+        </div>
+      </section>
+
+      <!-- Preview Section -->
+      <section class="section">
+        <h2 class="section-title">Live Preview</h2>
+        <div id="preview-container" class="preview-container">
+          <div class="preview-placeholder">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="40" r="38" stroke="#ddd" stroke-width="2"/>
+              <path d="M35 50L55 40L35 30V50Z" fill="#ddd"/>
+            </svg>
+            <p>Select a source to preview</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audio Options -->
+      <section class="section">
+        <h2 class="section-title">Audio Options</h2>
+        <div class="audio-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="system-audio" checked>
+            <span>Capture System Audio</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="microphone">
+            <span>Capture Microphone</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Recording Controls -->
+      <section class="section">
+        <h2 class="section-title">Recording Controls</h2>
+        <div class="controls">
+          <button id="start-btn" class="btn btn-primary" disabled>
+            <span class="btn-icon">▶</span> Start Recording (Ctrl+R)
+          </button>
+          <button id="stop-btn" class="btn btn-danger" disabled>
+            <span class="btn-icon">⏹</span> Stop Recording (Ctrl+S)
+          </button>
+        </div>
+      </section>
+
+      <!-- Status Panel -->
+      <section class="section">
+        <h2 class="section-title">Status</h2>
+        <div class="status-panel">
+          <div class="status-item">
+            <span class="status-label">State:</span>
+            <span id="status-text" class="status-value">Ready</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Video Settings Info -->
+      <section class="section">
+        <h2 class="section-title">Video Settings</h2>
+        <div class="settings-info">
+          <div class="setting-item">
+            <span class="setting-label">Resolution:</span>
+            <span class="setting-value">up to 1920x1080</span>
+          </div>
+          <div class="setting-item">
+            <span class="setting-label">Bitrate:</span>
+            <span class="setting-value">2.5 Mbps</span>
+          </div>
+          <div class="setting-item">
+            <span class="setting-label">Format:</span>
+            <span class="setting-value">WebM (VP9/VP8)</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2024 Screen Recorder. Built with Electron.</p>
+      <p class="footer-note">Keyboard Shortcuts: Ctrl+R (Start) | Ctrl+S (Stop)</p>
+    </footer>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
